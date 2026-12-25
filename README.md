@@ -242,6 +242,8 @@ GitHubリポジトリの `master` ブランチにpushすると、Renderが自動
 
 ## Kubernetes運用（SRE学習用インフラ）
 
+2026年11月に学習用として構築し、2026年12月に停止・削除済み。コードと手順は記録として残している。
+
 Renderの本番とは別に、`infra/`・`deploy/`配下に、同じアプリをHetzner Cloud + k3s上でTerraform→Ansible→Helm→GitOps(Argo CD)→監視という構成で動かす学習用インフラが入っている。Renderの運用には影響しない。
 
 - `infra/terraform/`: Hetzner VM + ファイアウォールの定義
@@ -250,8 +252,6 @@ Renderの本番とは別に、`infra/`・`deploy/`配下に、同じアプリを
 - `deploy/cert-manager/`: Let's Encrypt用のClusterIssuer
 - `deploy/argocd/`: Argo CDのApplication定義（GitOpsでこのリポジトリを自動sync）
 - `deploy/monitoring/`: kube-prometheus-stackの values とアラートルール
-
-公開URL: `https://49.13.129.122.nip.io`（IPアドレスは変わる可能性がある。実際の値は`terraform output`で確認）
 
 ### Runbook（よくある操作・障害対応）
 

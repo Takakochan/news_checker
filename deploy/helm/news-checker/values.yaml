@@ -14,7 +14,7 @@ service:
   targetPort: 8000
 
 ingress:
-  host: 49.13.129.122.nip.io
+  host: SERVER_IP.nip.io  # 再構築時に実際のIPへ変更する
   clusterIssuer: letsencrypt-prod
   ingressClassName: traefik
 

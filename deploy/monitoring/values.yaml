@@ -32,13 +32,13 @@ alertmanager:
     annotations:
       cert-manager.io/cluster-issuer: letsencrypt-prod
     hosts:
-      - alertmanager.49.13.129.122.nip.io
+      - alertmanager.SERVER_IP.nip.io  # 再構築時に実際のIPへ変更する
     paths:
       - /
     tls:
       - secretName: alertmanager-tls
         hosts:
-          - alertmanager.49.13.129.122.nip.io
+          - alertmanager.SERVER_IP.nip.io  # 再構築時に実際のIPへ変更する
 
 grafana:
   # On this constrained node, Grafana takes longer to start than the chart's
@@ -66,12 +66,12 @@ grafana:
     annotations:
       cert-manager.io/cluster-issuer: letsencrypt-prod
     hosts:
-      - grafana.49.13.129.122.nip.io
+      - grafana.SERVER_IP.nip.io  # 再構築時に実際のIPへ変更する
     path: /
     tls:
       - secretName: grafana-tls
         hosts:
-          - grafana.49.13.129.122.nip.io
+          - grafana.SERVER_IP.nip.io  # 再構築時に実際のIPへ変更する
 
 prometheusOperator:
   resources:
